@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shabani Aime — Electronics Technician &amp; Software Developer</title>
+<meta name="description" content="Portfolio of Shabani Aime — electronics technician, software developer, and future robotics engineer.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0a0f0d;
+    --bg-soft:#0d1512;
+    --panel:#111c18;
+    --panel-2:#0e1815;
+    --border:rgba(94,234,212,.14);
+    --border-soft:rgba(94,234,212,.08);
+    --copper:#c98a56;
+    --copper-bright:#e8ab74;
+    --cyan:#5eead4;
+    --cyan-dim:rgba(94,234,212,.35);
+    --text:#e9f2ee;
+    --text-dim:#93a89f;
+    --text-faint:#5c6f68;
+    --danger:#e5734a;
+    --radius:14px;
+    --maxw:1080px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--cyan-dim);color:#04120e;}
+
+  h1,h2,h3,.eyebrow{font-family:'Space Grotesk',sans-serif;}
+
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  a{color:var(--cyan);text-decoration:none;}
+  a:hover{color:var(--copper-bright);}
+
+  img{max-width:100%;display:block;}
+
+
+  .circuit-field{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.35;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+
+
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(10,15,13,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px var(--cyan);
+    animation:pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:.4;transform:scale(.7);}
+  }
+  nav.links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+  }
+  nav.links a{
+    color:var(--text-dim);
+    font-size:.88rem;
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:.02em;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--cyan);
+    transition:width .25s var(--ease);
+  }
+  nav.links a:hover{color:var(--text);}
+  nav.links a:hover::after{width:100%;}
+
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+
+  .power-toggle{
+    width:46px;height:24px;
+    border-radius:20px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    position:relative;
+    cursor:pointer;
+    padding:0;
+  }
+  .power-toggle .knob{
+    position:absolute;
+    top:2px;left:2px;
+    width:18px;height:18px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 6px var(--cyan);
+    transition:transform .3s var(--ease), background .3s;
+  }
+  body.light .power-toggle .knob{
+    transform:translateX(22px);
+    background:var(--copper);
+    box-shadow:0 0 6px var(--copper);
+  }
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .hamburger span{
+    width:22px;height:2px;
+    background:var(--text);
+    transition:transform .25s var(--ease), opacity .25s;
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+
+  .container{
+    position:relative;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px 60px;
+    z-index:1;
+  }
+
+  .rail{
+    position:absolute;
+    left:-2px;
+    top:0;
+    bottom:0;
+    width:2px;
+    display:none;
+  }
+  .rail-line{
+    position:absolute;
+    left:0;top:0;
+    width:2px;height:100%;
+    background:linear-gradient(to bottom, transparent, var(--border) 4%, var(--border) 96%, transparent);
+  }
+  .rail-pulse{
+    position:absolute;
+    left:-3px;top:0;
+    width:8px;height:80px;
+    border-radius:4px;
+    background:linear-gradient(to bottom, transparent, var(--cyan), transparent);
+    filter:blur(1px);
+    animation:trace-flow 5s linear infinite;
+  }
+  @keyframes trace-flow{
+    0%{top:-10%;}
+    100%{top:110%;}
+  }
+
+  section{
+    position:relative;
+    margin-top:26px;
+    padding:34px;
+    border-radius:var(--radius);
+    background:var(--panel);
+    border:1px solid var(--border-soft);
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s var(--ease), transform .7s var(--ease), border-color .3s;
+  }
+  section.in-view{
+    opacity:1;
+    transform:translateY(0);
+    border-color:var(--border);
+  }
+
+  .node{
+    position:absolute;
+    left:-31px;
+    top:38px;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--text-faint);
+    display:none;
+    transition:border-color .4s, box-shadow .4s, background .4s;
+  }
+  section.in-view .node{
+    border-color:var(--cyan);
+    background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan-dim);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.75rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--copper-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;
+    background:var(--copper);
+  }
+
+  h2.title{
+    font-size:clamp(1.5rem,2.6vw,2rem);
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:16px;
+  }
+
+  p{color:var(--text-dim);}
+  p strong{color:var(--text);}
+
+
+  .hero{
+    margin-top:26px;
+    padding:56px 34px 40px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(94,234,212,.08), transparent 70%),
+      var(--panel-2);
+    border:1px solid var(--border);
+    overflow:hidden;
+  }
+
+  .exp-scene{
+    width:min(390px, 90vw);
+    height:240px;
+    margin:0 auto 22px;
+    perspective:1400px;
+    perspective-origin:center center;
+  }
+  .exp-carousel{
+    position:relative;
+    width:100%;height:100%;
+    transform-style:preserve-3d;
+    cursor:grab;
+    user-select:none;
+  }
+  .exp-carousel:active{cursor:grabbing;}
+  .exp-card{
+    position:absolute;
+    left:50%;top:50%;
+    width:150px;height:190px;
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    box-shadow:0 25px 55px rgba(0,0,0,.55);
+    transition:transform .45s cubic-bezier(.22,.61,.36,1),
+               opacity .45s cubic-bezier(.22,.61,.36,1),
+               filter .45s cubic-bezier(.22,.61,.36,1);
+  }
+  .exp-card img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    user-select:none;
+    -webkit-user-drag:none;
+  }
+  .exp-card.exp-active{
+    border-color:var(--cyan-dim);
+  }
+  .exp-card{cursor:pointer;}
+
+
+  .exp-lightbox{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(4,8,7,.92);
+    backdrop-filter:blur(6px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s var(--ease);
+  }
+  .exp-lightbox.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .exp-lightbox img{
+    max-width:90vw;
+    max-height:85vh;
+    border-radius:14px;
+    border:1px solid var(--border);
+    box-shadow:0 35px 80px rgba(0,0,0,.6);
+  }
+  .exp-lightbox-close{
+    position:absolute;
+    top:20px;right:20px;
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:1.4rem;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:border-color .2s, color .2s;
+  }
+  .exp-lightbox-close:hover{
+    color:var(--cyan);
+    border-color:var(--cyan);
+  }
+
+
+  .hero h1{
+    font-size:clamp(2.2rem,5.5vw,3.4rem);
+    font-weight:700;
+    letter-spacing:-.01em;
+    color:var(--text);
+  }
+  .role-line{
+    height:1.6em;
+    margin:12px 0 18px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(.95rem,2vw,1.15rem);
+    color:var(--cyan);
+  }
+  .role-line .cursor{
+    display:inline-block;
+    width:2px;height:1em;
+    background:var(--cyan);
+    vertical-align:-2px;
+    animation:blink 1s step-end infinite;
+    margin-left:2px;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero p.tag{
+    max-width:520px;
+    margin:0 auto 26px;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.85rem;
+    letter-spacing:.03em;
+    padding:12px 22px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    cursor:pointer;
+    transition:transform .2s var(--ease), border-color .2s, background .2s;
+    background:transparent;
+    color:var(--text);
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--cyan);}
+  .btn.primary{
+    background:var(--cyan);
+    color:#04120e;
+    border-color:var(--cyan);
+    font-weight:600;
+  }
+  .btn.primary:hover{background:var(--copper-bright);border-color:var(--copper-bright);}
+
+
+  .about-text{
+    border-left:2px solid var(--copper);
+    padding-left:20px;
+  }
+
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+    margin-top:8px;
+  }
+  .card{
+    background:var(--panel-2);
+    border:1px solid var(--border-soft);
+    border-radius:10px;
+    padding:18px;
+    transition:border-color .25s, transform .25s var(--ease);
+  }
+  .card:hover{
+    border-color:var(--cyan-dim);
+    transform:translateY(-3px);
+  }
+  .card-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.08em;
+    color:var(--copper-bright);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:2px 6px;
+    margin-bottom:10px;
+  }
+  .card h3{
+    font-size:1rem;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:6px;
+  }
+  .card p{font-size:.92rem;}
+  .card ul{margin:8px 0 0 18px;color:var(--text-dim);font-size:.9rem;}
+
+
+  .skill-bar{
+    height:5px;
+    border-radius:3px;
+    background:var(--border-soft);
+    margin-top:12px;
+    overflow:hidden;
+  }
+  .skill-bar span{
+    display:block;
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--copper),var(--cyan));
+    border-radius:3px;
+    transition:width 1.1s var(--ease);
+  }
+
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:16px;
+    margin-top:8px;
+  }
+  .stat{
+    text-align:center;
+    padding:22px 10px;
+    border:1px solid var(--border-soft);
+    border-radius:10px;
+    background:var(--panel-2);
+  }
+  .stat .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2.4rem;
+    font-weight:700;
+    color:var(--cyan);
+  }
+  .stat .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-top:4px;
+  }
+
+
+  .future p{margin-bottom:14px;}
+  .future em, .future i{color:var(--copper-bright);font-style:normal;font-weight:600;}
+
+
+  .link-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:6px;}
+  .link-list li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 16px;
+    background:var(--panel-2);
+    border:1px solid var(--border-soft);
+    border-radius:10px;
+    transition:border-color .2s;
+  }
+  .link-list li:hover{border-color:var(--cyan-dim);}
+  .link-list .k{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    width:90px;
+    flex-shrink:0;
+  }
+  .link-list .v{flex:1;font-size:.94rem;}
+  .copy-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    background:none;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    border-radius:6px;
+    padding:6px 10px;
+    cursor:pointer;
+    transition:color .2s, border-color .2s;
+  }
+  .copy-btn:hover{color:var(--cyan);border-color:var(--cyan);}
+  .copy-btn.copied{color:var(--cyan);border-color:var(--cyan);}
+
+
+  form{margin-top:8px;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:6px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px 14px;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:.95rem;
+    resize:vertical;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--cyan);
+  }
+  .field.error input, .field.error textarea{border-color:var(--danger);}
+  .field .err-msg{
+    display:none;
+    color:var(--danger);
+    font-size:.78rem;
+    margin-top:6px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .field.error .err-msg{display:block;}
+  .form-status{
+    margin-top:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.85rem;
+    min-height:1.4em;
+  }
+  .form-status.ok{color:var(--cyan);}
+  .form-status.bad{color:var(--danger);}
+
+
+  .footer{
+    text-align:center;
+    margin-top:34px;
+    padding:24px 0 4px;
+    color:var(--text-faint);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.8rem;
+  }
+
+
+  .top-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:44px;height:44px;
+    border-radius:50%;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(10px);
+    transition:opacity .3s, transform .3s;
+    z-index:90;
+  }
+  .top-btn.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+
+  body.light{
+    --bg:#f4f1ea;
+    --bg-soft:#eee9de;
+    --panel:#ffffff;
+    --panel-2:#faf7f0;
+    --border:rgba(120,90,50,.18);
+    --border-soft:rgba(120,90,50,.1);
+    --text:#241f18;
+    --text-dim:#5b5346;
+    --text-faint:#8c8477;
+    --cyan:#0e8f7e;
+    --cyan-dim:rgba(14,143,126,.25);
+  }
+  body.light .circuit-field{opacity:.5;}
+
+  @media(min-width:900px){
+    .rail{display:block;}
+    .node{display:block;}
+    section{padding-left:34px;}
+  }
+
+  @media(max-width:760px){
+    nav.links{
+      position:fixed;
+      top:64px;left:0;right:0;
+      flex-direction:column;
+      background:var(--bg-soft);
+      border-bottom:1px solid var(--border);
+      padding:20px 24px;
+      gap:18px;
+      transform:translateY(-140%);
+      opacity:0;
+      transition:transform .3s var(--ease), opacity .3s;
+      z-index:99;
+    }
+    nav.links.open{transform:translateY(0);opacity:1;}
+    .hamburger{display:flex;}
+    .exp-scene{height:220px;}
+    .exp-card{width:120px;height:150px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="circuit-field" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span> SHABANI<span class="mono" style="color:var(--text-dim)">.AIME</span></div>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#future">Future</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="power-toggle" id="powerToggle" aria-label="Toggle light and dark mode" aria-pressed="false">
+        <span class="knob"></span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="rail" aria-hidden="true">
+    <div class="rail-line"></div>
+    <div class="rail-pulse"></div>
+  </div>
+
+
+
+
+
+
+  <div class="hero">
+    <div class="exp-scene" id="expScene">
+      <div class="exp-carousel" id="expCarousel">
+        {% for photo in experience %}
+        <div class="exp-card"><img src="https://tafazali.com/{{ photo }}" alt="Shabani Aime at work" draggable="false" loading="lazy"></div>
+        {% endfor %}
+      </div>
+    </div>
+    <h1>Shabani Aime</h1>
+    <div class="role-line mono"><span id="roleText"></span><span class="cursor"></span></div>
+    <p class="tag">
+      Passionate about technology, innovation, software engineering, electronics repair,
+      and intelligent systems that serve people rather than replace them.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn primary">View Work</a>
+      <a href="#connect" class="btn">Get in Touch</a>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+  <section id="about">
+    <div class="node"></div>
+    <div class="eyebrow">U1 · ABOUT</div>
+    <h2 class="title">About Me</h2>
+    <p class="about-text">
+      I am Shabani Aime, a self-taught technologist who somehow started with electronics and Arduino and ended up talking to Python, Flask, OpenCV, YOLO, Kivy, KivyMD, Flet, HTML, CSS, and JavaScript as if they were members of my family.
+        <br>
+
+      <br>
+
+        My journey began with electronics and embedded systems, where I learned an important lesson: when something stops working, staring at it intensely does not fix it. 😄 You eventually have to find the problem.
+        <br>
+        <hr>
+      <br>
+  <p class="about-text">
+Over time, my curiosity pushed me deeper into programming, computer vision, mobile apps, and web development. I enjoy taking things apart, understanding how they work, and then attempting to build my own version — sometimes successfully, sometimes successfully creating three new problems.
+
+But technology, for me, is more than just making machines do clever things. I believe technology should make life better. I don't dream of building machines for war or teaching robots how to fight humans. I'd rather build machines that work in the garden, protect homes with smart sensors, help people in emergencies, and quietly do useful things without someone having to press a button every five minutes.
+      <br>
+      <hr>
+      <br>
+  </p>
+<p class="about-text">
+My goal is simple: make technology useful, intelligent, and a little less annoying.
+
+I am still learning, still experimenting, and still breaking things occasionally — but I believe that's part of the job. Every error, failed project, and mysterious bug is another lesson waiting to be discovered.
+
+    <br>
+    <hr>
+      <br>
+      <p class="about-text">
+So, I keep learning, building, fixing, and occasionally asking myself, “Why did I even touch this?” 😄
+
+At the end of the day, I want to create technology that combines intelligence with responsibility — machines that work with humanity, not against it.
+    <br>
+    <hr>
+      <br>
+      </p>
+  </section>
+
+  <section id="experience">
+    <div class="node"></div>
+    <div class="eyebrow">U2 · PROFESSIONAL EXPERIENCE</div>
+    <h2 class="title">Hands-On Experience</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="card-tag">HW · 17 YRS</span>
+        <h3>Electronics Repair</h3>
+        <p>17 years of experience repairing:</p>
+        <ul>
+          <li>Computers</li>
+          <li>Laptops</li>
+          <li>Televisions</li>
+          <li>Printers</li>
+          <li>Electronic equipment</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="card-tag">HW · 2 YRS</span>
+        <h3>Arduino Projects</h3>
+        <p>
+          2 years of experience making sensors smarter, machines more useful, and automation do the boring work humans probably shouldn't be doing anyway, so humans can focus on more interesting problems. 😄. From Arduino experiments to embedded systems, I've spent those years teaching electronics to think — or at least pretend they do. 😄
+
+
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="node"></div>
+    <div class="eyebrow">U3 · SOFTWARE DEVELOPMENT</div>
+    <h2 class="title">Toolkit &amp; Stack</h2>
+    <div class="grid" id="skillsGrid"></div>
+  </section>
+
+  <section id="projects">
+    <div class="node"></div>
+    <div class="eyebrow">U4 · PROJECTS</div>
+    <h2 class="title">Project Pipeline</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="num" data-target="4">0</div>
+        <div class="label">Hosted</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-target="3">0</div>
+        <div class="label">Ongoing</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-target="2">0</div>
+        <div class="label">Upcoming</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="future" class="future">
+    <div class="node"></div>
+    <div class="eyebrow">U5 · FUTURE DIRECTION</div>
+    <h2 class="title">Where I'm Headed</h2>
+<!--    <p>-->
+<!--    <p>-->
+<!--      I envision smart sensor arrays that integrate advanced cryptographic protocols, ensuring authenticity,-->
+<!--      privacy, and protection against tampering. In this future, security is not an afterthought or-->
+<!--      a software patch, but a fundamental part of the hardware architecture itself.-->
+<!--    </p>-->
+    <p>
+
+My goal is to bring together what I already love: <em>electronics repair, Arduino, programming, smart sensors, automation, and AI APIs</em> — not necessarily to invent another AI, but to make existing technology work together intelligently.
+
+I imagine a future where our homes, gardens, businesses, and machines can sense what is happening, make simple decisions, fix themselves when possible, and handle the boring work without constantly asking for our attention.
+
+.
+    </p>
+    <p>
+
+Basically, I want technology to reach the point where <em>life can handle itself while we sleep for 15 hours a day.</em> 😂
+
+If the machines can do the work, why are we still awake?
+    </p>
+  </section>
+
+  <section id="connect">
+    <div class="node"></div>
+    <div class="eyebrow">U6 · CONNECT</div>
+    <h2 class="title">Useful Links</h2>
+    <ul class="link-list">
+      <li>
+        <span class="k">Portfolio</span>
+        <span class="v"><a href="https://www.ncary.com" target="_blank" rel="noopener">Emergency App, PGS Report App, Ncary Backend, SkillTrust App</a></span>
+      </li>
+      <li>
+        <span class="k">GitHub</span>
+        <span class="v"><a href="https://github.com/aimeshabani" target="_blank" rel="noopener">github.com/aimeshabani</a></span>
+      </li>
+      <li>
+        <span class="k">LinkedIn</span>
+        <span class="v"><a href="https://www.linkedin.com/in/aime-shabani-6299a172" target="_blank" rel="noopener">Connect on LinkedIn</a></span>
+      </li>
+      <li>
+        <span class="k">Gifts Site</span>
+        <span class="v"><a href="https://www.tafazali.com/gift" target="_blank" rel="noopener">Share gifts you don't need</a></span>
+      </li>
+      <li>
+        <span class="k">Email</span>
+        <span class="v" id="emailValue">contact@tafazali.com</span>
+        <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+      </li>
+    </ul>
+  </section>
+
+  <section id="message">
+    <div class="node"></div>
+    <div class="eyebrow">U7 · MESSAGE</div>
+    <h2 class="title">Send a Message</h2>
+
+    <form  id="contactForm"  action="/message" method="POST">
+      <div class="field" id="nameField">
+        <label for="nameInput">Name</label>
+        <input type="text" id="nameInput" name="name" placeholder="Your name" autocomplete="name">
+        <div class="err-msg">Please entr your name (at least 2 characters).</div>
+      </div>
+      <div class="field" id="emailField">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" name="email" placeholder="you@example.com" autocomplete="email">
+        <div class="err-msg">Please entr a valid email address.</div>
+      </div>
+      <div class="field" id="messageField">
+        <label for="messageInput">Message</label>
+        <textarea id="messageInput" name="message" rows="4" placeholder="What would you like to talk about?" autocomplete="message"></textarea>
+        <div class="err-msg">Message should be at least 10 characters.</div>
+      </div>
+      <button type="submit" class="btn primary">Send Message</button>
+      <div class="form-status" id="formStatus" role="status"></div>
+    </form>
+  </section>
+
+  <div class="footer">
+    <p>Shabani Aime — Electronics Technician · Software Developer · Future Robotics Engineer</p>
+    <p id="year"></p>
+  </div>
+</div>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<div class="exp-lightbox" id="expLightbox">
+  <button class="exp-lightbox-close" id="expLightboxClose" aria-label="Close photo">×</button>
+  <img id="expLightboxImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 1. Nav: mobile menu + scroll shadow ===== */
+  var hamburger = document.getElementById('hamburger');
+  var navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ===== 2. Theme (power) toggle ===== */
+  var powerToggle = document.getElementById('powerToggle');
+  powerToggle.addEventListener('click', function(){
+    var isLight = document.body.classList.toggle('light');
+    powerToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+  });
+
+  /* ===== 3. Typing effect for hero roles ===== */
+  var roles = ['Electronics Technician', 'Software Developer', 'Future Robotics Engineer'];
+  var roleEl = document.getElementById('roleText');
+  var r = 0, c = 0, deleting = false;
+
+  function typeLoop(){
+    var current = roles[r];
+    if(!deleting){
+      c++;
+      roleEl.textContent = current.slice(0, c);
+      if(c === current.length){
+        deleting = true;
+        setTimeout(typeLoop, 1400);
+        return;
+      }
+    } else {
+      c--;
+      roleEl.textContent = current.slice(0, c);
+      if(c === 0){
+        deleting = false;
+        r = (r + 1) % roles.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 35 : 65);
+  }
+  typeLoop();
+
+  /* ===== 4. Skills rendered from data (array-driven DOM building) ===== */
+  var skills = [
+    {tag:'PY', name:'Python', level:85, desc:'6 years of professional development experience.'},
+    {tag:'ML', name:'Machine Learning', level:35, desc:'Beginner to intermediate experience, 1 year.'},
+    {tag:'FLASK', name:'Flask Development', level:75, desc:'Building APIs, backend systems, and web applications.'},
+    {tag:'WS', name:'WebSocket Servers', level:65, desc:'Real-time communication systems and live applications.'},
+    {tag:'CV', name:'OpenCV', level:60, desc:'Computer vision and image processing applications.'},
+    {tag:'KIVY', name:'Kivy & KivyMD', level:70, desc:'Building Android, Linux, Desktop, and iOS apps from one Python codebase.'},
+    {tag:'FLET', name:'Flet', level:55, desc:'Mid-level experience creating multi-platform applications.'},
+    {tag:'WEB', name:'HTML & CSS', level:65, desc:'Mid-level web interface development.'},
+    {tag:'JS', name:'JavaScript', level:40, desc:'Basic to low-level frontend programming, growing fast.'}
+  ];
+
+  var skillsGrid = document.getElementById('skillsGrid');
+  var skillsHTML = skills.map(function(s){
+    return '' +
+      '<div class="card skill-card" data-level="' + s.level + '">' +
+        '<span class="card-tag">' + s.tag + '</span>' +
+        '<h3>' + s.name + '</h3>' +
+        '<p>' + s.desc + '</p>' +
+        '<div class="skill-bar"><span></span></div>' +
+      '</div>';
+  }).join('');
+  skillsGrid.innerHTML = skillsHTML;
+
+  /* ===== 5. IntersectionObserver: section reveal + node lights + skill bars + counters ===== */
+  var sections = document.querySelectorAll('section');
+  var sectionObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+
+        var bars = entry.target.querySelectorAll('.skill-card');
+        bars.forEach(function(card){
+          var fill = card.querySelector('.skill-bar span');
+          var level = card.getAttribute('data-level');
+          requestAnimationFrame(function(){ fill.style.width = level + '%'; });
+        });
+
+        var counters = entry.target.querySelectorAll('.num[data-target]');
+        counters.forEach(animateCounter);
+
+        sectionObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.2});
+  sections.forEach(function(s){ sectionObserver.observe(s); });
+
+  function animateCounter(el){
+    if(el.dataset.done) return;
+    el.dataset.done = '1';
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var start = null;
+    var duration = 900;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if(progress < 1){
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ===== 6. Copy email to clipboard ===== */
+  var copyBtn = document.getElementById('copyEmailBtn');
+  var emailValue = document.getElementById('emailValue').textContent.trim();
+  copyBtn.addEventListener('click', function(){
+    navigator.clipboard.writeText(emailValue).then(function(){
+      copyBtn.textContent = 'Copied';
+      copyBtn.classList.add('copied');
+      setTimeout(function(){
+        copyBtn.textContent = 'Copy';
+        copyBtn.classList.remove('copied');
+      }, 1800);
+    }).catch(function(){
+      copyBtn.textContent = 'Failed';
+    });
+  });
+
+  /* ===== 7. Contact form validation ===== */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setError(fieldId, show){
+    document.getElementById(fieldId).classList.toggle('error', show);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('nameInput').value.trim();
+    var email = document.getElementById('emailInput').value.trim();
+    var message = document.getElementById('messageInput').value.trim();
+
+    var nameOk = name.length >= 2;
+    var emailOk = emailPattern.test(email);
+    var messageOk = message.length >= 10;
+
+    setError('nameField', !nameOk);
+    setError('emailField', !emailOk);
+    setError('messageField', !messageOk);
+
+    if(!(nameOk && emailOk && messageOk)){
+      status.textContent = 'Please fix the highlighted fields.';
+      status.className = 'form-status bad';
+      return;
+    }
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    status.textContent = 'Sending…';
+    status.className = 'form-status';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form)
+    })
+      .then(function(res){
+        return res.text().then(function(raw){
+          var data = null;
+          try{ data = raw ? JSON.parse(raw) : null; }catch(parseErr){
+            console.error('Contact form: response was not valid JSON:', raw);
+          }
+          return {ok: res.ok, status: res.status, data: data, raw: raw};
+        });
+      })
+      .then(function(result){
+        if(result.ok){
+          status.textContent = 'Message sent — thanks, ' + name + '! I\'ll get back to you soon.';
+          status.className = 'form-status ok';
+          form.reset();
+        } else {
+          var serverMsg = result.data && result.data.error;
+          status.textContent = serverMsg || ('Server error (' + result.status + '). Please try again.');
+          status.className = 'form-status bad';
+          console.error('Contact form: server responded with an error:', result.status, result.raw);
+        }
+      })
+      .catch(function(err){
+        status.textContent = 'Could not reach the server — please try again.';
+        status.className = 'form-status bad';
+        console.error('Contact form: fetch failed (network/CORS/wrong URL):', err);
+      })
+      .finally(function(){
+        submitBtn.disabled = false;
+      });
+  });
+
+  ['nameInput','emailInput','messageInput'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){
+      var fieldId = id.replace('Input','Field');
+      document.getElementById(fieldId).classList.remove('error');
+    });
+  });
+
+  /* ===== 8. Back-to-top button ===== */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ===== 9. Footer year ===== */
+  document.getElementById('year').textContent = '© ' + new Date().getFullYear() + ' Shabani Aime. All rights reserved.';
+
+  /* ===== 10. Experience photo carousel (3D ring, in place of the profile picture) =====
+     Same formula as the lost-and-found carousel: cards are arranged in a circle and spun by
+     an angle with velocity + inertia, draggable by mouse/touch. Depth (cos of each card's angle)
+     drives scale/blur/opacity/brightness, so the front photo reads big and sharp while the rest
+     stay visible, smaller and dimmer, behind it. */
+  var expCarousel = document.getElementById('expCarousel');
+
+  if(expCarousel){
+    var expImgs = Array.prototype.slice.call(expCarousel.querySelectorAll('.exp-card'));
+
+    /* Fallback photos so the carousel still shows something when this file is opened
+       directly (outside Jinja/Flask) and the experience-photo loop above hasn't rendered. */
+    if(expImgs.length === 0){
+      var fallbackPhotos = [
+        'https://tafazali.com/static/rb.jpg',
+        'https://tafazali.com/static/rob.jpg',
+        'https://tafazali.com/static/b1.jpg',
+        'https://tafazali.com/static/dr.jpg',
+        'https://tafazali.com/static/RO.webp'
+      ];
+      fallbackPhotos.forEach(function(src){
+        var card = document.createElement('div');
+        card.className = 'exp-card';
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Shabani Aime at work';
+        img.draggable = false;
+        img.loading = 'lazy';
+        card.appendChild(img);
+        expCarousel.appendChild(card);
+        expImgs.push(card);
+      });
+    }
+
+    if(expImgs.length > 0){
+      var isNarrowExp = window.matchMedia('(max-width:600px)').matches;
+
+      var expOptions = {
+        radius: isNarrowExp ? 90 : 125,
+        autoRotate: true,
+        autoRotateSpeed: 0.7,
+        frontScale: 1.15,
+        sideScale: 0.85,
+        backScale: 0.55,
+        blur: 3,
+        inertia: 0.94
+      };
+
+      var expAngle = 0;
+      var expVelocity = 0;
+      var expDragging = false;
+      var expLastX = 0;
+
+      function expRender(){
+        var step = (360 / expImgs.length) * 1.4;
+        var frontIdx = 0;
+        var best = -9999;
+
+        expImgs.forEach(function(card, i){
+          var a = expAngle + step * i;
+          var rad = a * Math.PI / 180;
+
+          var z = Math.cos(rad);
+          var x = Math.sin(rad);
+
+          var translateX = x * expOptions.radius;
+          var translateZ = z * expOptions.radius;
+
+          var scale;
+          if(z > 0.6) scale = expOptions.frontScale;
+          else if(z > 0) scale = expOptions.sideScale;
+          else scale = expOptions.backScale;
+
+          var blur = Math.max(0, (1 - (z + 1) / 2) * expOptions.blur);
+          var opacity = 0.35 + ((z + 1) / 2) * 0.65;
+          var brightness = 55 + ((z + 1) / 2) * 45;
+
+          card.style.transform =
+            'translate(-50%,-50%) translateX(' + translateX + 'px) translateZ(' + translateZ + 'px) scale(' + scale + ')';
+          card.style.filter = 'blur(' + blur + 'px) brightness(' + brightness + '%)';
+          card.style.opacity = opacity;
+          card.style.zIndex = Math.round((z + 1) * 100);
+          card.classList.remove('exp-active');
+
+          if(z > best){ best = z; frontIdx = i; }
+        });
+
+        expImgs[frontIdx].classList.add('exp-active');
+      }
+
+      function expAnimate(){
+        if(expOptions.autoRotate && !expDragging){
+          expVelocity += expOptions.autoRotateSpeed * 0.02;
+        }
+        expAngle += expVelocity;
+        expVelocity *= expOptions.inertia;
+        expRender();
+        requestAnimationFrame(expAnimate);
+      }
+      expAnimate();
+
+      var expDragMoved = false;
+
+      expCarousel.addEventListener('mousedown', function(e){
+        expDragging = true;
+        expDragMoved = false;
+        expLastX = e.clientX;
+      });
+      window.addEventListener('mousemove', function(e){
+        if(!expDragging) return;
+        var dx = e.clientX - expLastX;
+        if(Math.abs(dx) > 3) expDragMoved = true;
+        expAngle += dx * 0.4;
+        expVelocity = dx * 0.04;
+        expLastX = e.clientX;
+      });
+      window.addEventListener('mouseup', function(){ expDragging = false; });
+
+      expCarousel.addEventListener('touchstart', function(e){
+        expDragging = true;
+        expDragMoved = false;
+        expLastX = e.touches[0].clientX;
+      }, {passive:true});
+      window.addEventListener('touchmove', function(e){
+        if(!expDragging) return;
+        var dx = e.touches[0].clientX - expLastX;
+        if(Math.abs(dx) > 3) expDragMoved = true;
+        expAngle += dx * 0.45;
+        expVelocity = dx * 0.04;
+        expLastX = e.touches[0].clientX;
+      }, {passive:true});
+      window.addEventListener('touchend', function(){ expDragging = false; });
+
+      /* Tap/click a photo (but not a drag) to open it large, in front of the page. */
+      var expLightbox = document.getElementById('expLightbox');
+      var expLightboxImg = document.getElementById('expLightboxImg');
+      var expLightboxClose = document.getElementById('expLightboxClose');
+
+      function openExpLightbox(src, alt){
+        if(!expLightbox || !expLightboxImg) return;
+        expLightboxImg.src = src;
+        expLightboxImg.alt = alt || '';
+        expLightbox.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeExpLightbox(){
+        if(!expLightbox) return;
+        expLightbox.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+
+      expCarousel.addEventListener('click', function(e){
+        if(expDragMoved) return;
+        var card = e.target.closest('.exp-card');
+        if(!card) return;
+        var img = card.querySelector('img');
+        if(!img) return;
+        openExpLightbox(img.src, img.alt);
+      });
+
+      if(expLightboxClose) expLightboxClose.addEventListener('click', closeExpLightbox);
+      if(expLightbox){
+        expLightbox.addEventListener('click', function(e){
+          if(e.target === expLightbox) closeExpLightbox();
+        });
+      }
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') closeExpLightbox();
+      });
+    }
+  }
+
+})();
+</script>
+
+</body>
+</html>
