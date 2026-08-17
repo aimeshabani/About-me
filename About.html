@@ -470,6 +470,57 @@
   .card ul{margin:8px 0 0 18px;color:var(--text-dim);font-size:.9rem;}
 
 
+  .salute-layout{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:32px;
+    align-items:start;
+    margin-top:8px;
+  }
+  .salute-text .about-text{margin-bottom:18px;}
+  .salute-text .about-text:last-child{margin-bottom:0;}
+  .salute-photos{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .salute-photo{
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:var(--panel-2);
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s var(--ease), transform .7s var(--ease), border-color .3s;
+  }
+  section.in-view .salute-photo{
+    opacity:1;
+    transform:translateY(0);
+  }
+  section.in-view .salute-photo:nth-child(1){transition-delay:.15s;}
+  section.in-view .salute-photo:nth-child(2){transition-delay:.32s;}
+  section.in-view .salute-photo:nth-child(3){transition-delay:.49s;}
+  section.in-view .salute-photo:nth-child(4){transition-delay:.66s;}
+  .salute-photo img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+    transition:transform .5s var(--ease);
+  }
+  .salute-photo:hover{border-color:var(--cyan-dim);}
+  .salute-photo:hover img{transform:scale(1.06);}
+  @media(max-width:760px){
+    .salute-layout{grid-template-columns:1fr;}
+    .salute-photos{
+      flex-direction:row;
+      flex-wrap:wrap;
+    }
+    .salute-photo{flex:1 1 calc(50% - 7px);}
+    .salute-photo img{height:150px;}
+  }
+
+
   .skill-bar{
     height:5px;
     border-radius:3px;
@@ -786,6 +837,37 @@ At the end of the day, I want to create technology that combines intelligence wi
       </p>
   </section>
 
+  <section id="salute">
+    <div class="node"></div>
+    <div class="eyebrow">U1.5 · GRATITUDE</div>
+    <h2 class="title">🙏 A Salute to the Legends Behind the Code</h2>
+    <div class="salute-layout">
+      <div class="salute-text">
+            <p class="about-text">
+          Before I talk about Experience, I have to talk about the people who made it possible for me to get this far. There is an organization called <strong>Code Blossom</strong>, and behind it are incredible women like <strong>Marion Schleifer</strong>, <strong>Nadia Baldelli</strong>, <strong>Sana Abbas</strong>, and our amazing mentor <strong>Alice</strong>. They say behind every successful person there is a great woman — in my case, there are several! 😄 If today I can build pages like this, take on real contracts, and proudly say that six students have already earned money through the skills they gained, it is not because I magically woke up one morning knowing how to code. 😂 It is because these women believed in us, gave us assignments that sometimes made us question our life choices, provided laptops, supported our monthly internet, and created an environment where learning could turn into real opportunities.
+        </p>
+        <p class="about-text">
+          What started as learning has slowly become something bigger — skills becoming work, work becoming income, and students becoming independent professionals. That is the kind of impact that cannot be measured by lines of code alone.
+        </p>
+        <p class="about-text">
+          So, before I say anything about my experience, I simply want to say: thank you. Thank you for investing in people, for giving us tools when we needed them, for believing in our potential, and for giving us a chance to prove what we can do.
+        </p>
+        <p class="about-text">
+          <strong>Marion</strong>, <strong>Nadia</strong>, <strong>Alice</strong>, <strong>Fatima</strong>, and everyone behind <strong>Code Blossom</strong> — salute to you, Legends. 🫡🌸
+          <br><br>
+          And if my code sometimes works on the first try, just know that somewhere, somehow, Code Blossom is involved. 😂❤️
+        </p>
+
+      </div>
+      <div class="salute-photos">
+        <div class="salute-photo"><img src='https://tafazali.com/static/Marion.jpg' alt="Marion" loading="lazy"></div>
+        <div class="salute-photo"><img src='https://tafazali.com/static/Nadia.png' alt="Baldelli" loading="lazy"></div>
+        <div class="salute-photo"><img src='https://tafazali.com/static/Alice.png' alt="Alice" loading="lazy"></div>
+        <div class="salute-photo"><img src='https://tafazali.com/static/Abbas.jpg' alt="Sana" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="experience">
     <div class="node"></div>
     <div class="eyebrow">U2 · PROFESSIONAL EXPERIENCE</div>
@@ -993,7 +1075,7 @@ If the machines can do the work, why are we still awake?
   /* ===== 4. Skills rendered from data (array-driven DOM building) ===== */
   var skills = [
     {tag:'PY', name:'Python', level:85, desc:'6 years of professional development experience.'},
-    {tag:'ML', name:'Machine Learning', level:35, desc:'Beginner to intermediate experience, 1 year.'},
+    {tag:'ML', name:'Machine Learning', level:35, desc:'1 year of beginner to intermediate experience — still learning, still experimenting, and occasionally convincing the machine that my code is actually correct. 😄'},
     {tag:'FLASK', name:'Flask Development', level:75, desc:'Building APIs, backend systems, and web applications.'},
     {tag:'WS', name:'WebSocket Servers', level:65, desc:'Real-time communication systems and live applications.'},
     {tag:'CV', name:'OpenCV', level:60, desc:'Computer vision and image processing applications.'},
@@ -1015,7 +1097,7 @@ If the machines can do the work, why are we still awake?
   }).join('');
   skillsGrid.innerHTML = skillsHTML;
 
-  /* ===== 5. IntersectionObserver: section reveal + node lights + skill bars + counters ===== */
+
   var sections = document.querySelectorAll('section');
   var sectionObserver = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
@@ -1057,7 +1139,7 @@ If the machines can do the work, why are we still awake?
     requestAnimationFrame(step);
   }
 
-  /* ===== 6. Copy email to clipboard ===== */
+
   var copyBtn = document.getElementById('copyEmailBtn');
   var emailValue = document.getElementById('emailValue').textContent.trim();
   copyBtn.addEventListener('click', function(){
@@ -1073,7 +1155,7 @@ If the machines can do the work, why are we still awake?
     });
   });
 
-  /* ===== 7. Contact form validation ===== */
+
   var form = document.getElementById('contactForm');
   var status = document.getElementById('formStatus');
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -1149,7 +1231,7 @@ If the machines can do the work, why are we still awake?
     });
   });
 
-  /* ===== 8. Back-to-top button ===== */
+
   var topBtn = document.getElementById('topBtn');
   window.addEventListener('scroll', function(){
     topBtn.classList.toggle('show', window.scrollY > 500);
@@ -1158,21 +1240,16 @@ If the machines can do the work, why are we still awake?
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
-  /* ===== 9. Footer year ===== */
+
   document.getElementById('year').textContent = '© ' + new Date().getFullYear() + ' Shabani Aime. All rights reserved.';
 
-  /* ===== 10. Experience photo carousel (3D ring, in place of the profile picture) =====
-     Same formula as the lost-and-found carousel: cards are arranged in a circle and spun by
-     an angle with velocity + inertia, draggable by mouse/touch. Depth (cos of each card's angle)
-     drives scale/blur/opacity/brightness, so the front photo reads big and sharp while the rest
-     stay visible, smaller and dimmer, behind it. */
+
   var expCarousel = document.getElementById('expCarousel');
 
   if(expCarousel){
     var expImgs = Array.prototype.slice.call(expCarousel.querySelectorAll('.exp-card'));
 
-    /* Fallback photos so the carousel still shows something when this file is opened
-       directly (outside Jinja/Flask) and the experience-photo loop above hasn't rendered. */
+
     if(expImgs.length === 0){
       var fallbackPhotos = [
         'https://tafazali.com/static/rb.jpg',
@@ -1294,7 +1371,7 @@ If the machines can do the work, why are we still awake?
       }, {passive:true});
       window.addEventListener('touchend', function(){ expDragging = false; });
 
-      /* Tap/click a photo (but not a drag) to open it large, in front of the page. */
+
       var expLightbox = document.getElementById('expLightbox');
       var expLightboxImg = document.getElementById('expLightboxImg');
       var expLightboxClose = document.getElementById('expLightboxClose');
